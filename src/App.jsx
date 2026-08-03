@@ -143,10 +143,11 @@ function App() {
     if (!sys || !dia) return null;
     const s = parseInt(sys);
     const d = parseInt(dia);
-    if (s >= 140 || d >= 90) return { label: 'สูงมาก', className: 'status-danger' };
-    if (s >= 130 || d >= 80) return { label: 'เริ่มสูง', className: 'status-warning' };
-    if (s < 90 || d < 60) return { label: 'ต่ำ', className: 'status-warning' };
-    return { label: 'ปกติ', className: 'status-normal' };
+    if (s >= 160 || d >= 100) return { label: 'สูง ระดับ 2', className: 'status-danger' };
+    if (s >= 140 || d >= 90) return { label: 'สูง ระดับ 1', className: 'status-danger' };
+    if (s >= 130 || d >= 85) return { label: 'เริ่มสูง', className: 'status-warning' };
+    if (s >= 120 || d >= 80) return { label: 'ปกติ', className: 'status-normal' };
+    return { label: 'เหมาะสม', className: 'status-normal' };
   };
 
   // เตรียมข้อมูลสำหรับ Report
@@ -305,9 +306,11 @@ function App() {
                 <Info size={16} /> เกณฑ์ความดันโลหิตมาตรฐาน
               </h4>
               <ul style={{ fontSize: '0.85rem', color: 'var(--text-main)', paddingLeft: '1.5rem', lineHeight: '1.6' }}>
-                <li><span className="status-normal status-badge" style={{display:'inline-block', width:'60px', textAlign:'center'}}>ปกติ</span> ตัวบน &lt; 130 <b>และ</b> ตัวล่าง &lt; 80</li>
-                <li><span className="status-warning status-badge" style={{display:'inline-block', width:'60px', textAlign:'center'}}>เริ่มสูง</span> ตัวบน 130-139 <b>หรือ</b> ตัวล่าง 80-89</li>
-                <li><span className="status-danger status-badge" style={{display:'inline-block', width:'60px', textAlign:'center'}}>สูงมาก</span> ตัวบน &ge; 140 <b>หรือ</b> ตัวล่าง &ge; 90</li>
+                <li><span className="status-normal status-badge" style={{display:'inline-block', width:'80px', textAlign:'center'}}>เหมาะสม</span> ตัวบน &lt; 120 <b>และ</b> ตัวล่าง &lt; 80</li>
+                <li><span className="status-normal status-badge" style={{display:'inline-block', width:'80px', textAlign:'center'}}>ปกติ</span> ตัวบน 120-129 <b>หรือ</b> ตัวล่าง 80-84</li>
+                <li><span className="status-warning status-badge" style={{display:'inline-block', width:'80px', textAlign:'center'}}>เริ่มสูง</span> ตัวบน 130-139 <b>หรือ</b> ตัวล่าง 85-89</li>
+                <li><span className="status-danger status-badge" style={{display:'inline-block', width:'80px', textAlign:'center'}}>สูง ระดับ 1</span> ตัวบน 140-159 <b>หรือ</b> ตัวล่าง 90-99</li>
+                <li><span className="status-danger status-badge" style={{display:'inline-block', width:'80px', textAlign:'center'}}>สูง ระดับ 2</span> ตัวบน &ge; 160 <b>หรือ</b> ตัวล่าง &ge; 100</li>
               </ul>
               <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.5rem', fontStyle: 'italic' }}>* อ้างอิงตามเกณฑ์มาตรฐานทั่วไป แนะนำให้ปรึกษาแพทย์สำหรับเป้าหมายส่วนบุคคล</p>
             </div>
