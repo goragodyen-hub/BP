@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'Blood Pressure Tracker',
         short_name: 'BP Tracker',
         description: 'แอปพลิเคชันบันทึกความดันโลหิต',
-        theme_color: '#0d9488',
-        background_color: '#f0f9ff',
+        theme_color: '#203549',
+        background_color: '#b4c6d0',
         display: 'standalone',
         icons: [
           {
